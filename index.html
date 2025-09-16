@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Budget Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .summary {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f1f1f1;
+      border-radius: 8px;
+    }
+    .transactions {
+      margin-top: 20px;
+    }
+    .transaction {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+    }
+    .income { color: green; }
+    .expense { color: red; }
+    .alert {
+      background: #dc3545;
+      color: white;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 5px;
+      display: none;
+    }
+    .filters {
+      margin-top: 25px;
+      padding: 15px;
+      background: #e9ecef;
+      border-radius: 8px;
+    }
+    .chart-container {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1> Personal Budget Tracker</h1>
+
+    <!-- Transaction Form -->
+    <div class="form-group">
+      <label>Amount:</label>
+      <input type="number" id="amount" placeholder="Enter amount">
+    </div>
+    <div class="form-group">
+      <label>Type:</label>
+      <select id="type">
+        <option value="">Select type</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Category:</label>
+      <select id="category"></select>
+    </div>
+    <div class="form-group">
+      <label>Description:</label>
+      <input type="text" id="description" placeholder="Optional description">
+    </div>
+    <button id="addBtn">Add Transaction</button>
+    <div class="alert" id="alert">⚠️ Please enter valid data.</div>
+
+    <!-- Summary -->
+    <div class="summary">
+      <p><strong>Total Income:</strong> <span id="totalIncome">0</span></p>
+      <p><strong>Total Expenses:</strong> <span id="totalExpenses">0</span></p>
+      <p><strong>Net Balance:</strong> <span id="netBalance">0</span></p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <h3>🔎 Filter Transactions</h3>
+      <div class="form-group">
+        <label>By Category:</label>
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>By Date:</label>
+        <input type="date" id="filterDate">
+      </div>
+      <button id="applyFilter">Apply Filter</button>
+      <button id="resetFilter" style="background:#007bff;margin-left:10px;">Reset</button>
+    </div>
+
+    <!-- Transactions List -->
+    <div class="transactions" id="transactions"></div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+      <h3>📊 Monthly Summary</h3>
+      <canvas id="budgetChart"></canvas>
+    </div>
+  </div>
+
+  <script src="./task1.js"></script>
+    
+  
+</body>
+</html>
